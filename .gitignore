@@ -1,0 +1,19 @@
+# venv / 캐시
+.venv/
+__pycache__/
+*.pyc
+
+# 로컬 환경/비밀
+.env
+wandb/
+mlruns/
+
+# 출력물 / 임시
+outputs/
+*.csv
+*.xlsx
+!data/test.xlsx
+
+# OS 특화
+.DS_Store
+Thumbs.db
