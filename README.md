@@ -1,5 +1,3 @@
-아래 내용을 그대로 `README.md`에 붙여넣으면 됩니다. 필요 없는 섹션은 지워도 OK!
-
 ---
 
 # Dacon LLM Starter (W\&B-first)
