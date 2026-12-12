@@ -1,19 +1,31 @@
-# venv / 캐시
-.venv/
+.venv*/
 __pycache__/
-*.pyc
-
-# 로컬 환경/비밀
+*.py[co]
+*.log
+.ruff_cache/
 .env
+.env.*
+!.env.example
 wandb/
 mlruns/
-
-# 출력물 / 임시
 outputs/
+*.sqlite*
 *.csv
 *.xlsx
+*.jsonl
+*.key
+*.pem
+*.lock
+*.zip
 !data/test.xlsx
-
-# OS 특화
+!data/samples.csv
+!package-lock.json
+dist/
+build/
+node_modules/
 .DS_Store
 Thumbs.db
+prompts/versions/*.md
+!prompts/versions/auto-binary-1.md
+!prompts/versions/auto-binary-2.md
+!prompts/versions/ko-baseline-1.md

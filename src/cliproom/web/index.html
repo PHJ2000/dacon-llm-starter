@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="%%POLICY%%">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23172238'/%3E%3Cpath fill='%23fff' d='M8 7H31L20 19H8Z M8 22H20L31 33H8Z'/%3E%3Cpath fill='%23ff8552' d='M34 13V28L26 20Z'/%3E%3C/svg%3E">
+  <title>클립룸 · 기사 분류와 검수</title>
+  <style>%%STYLE%%</style>
+</head>
+<body>
+<a class="skip" href="#queue">기사 목록으로 건너뛰기</a>
+<header>
+  <div class="bound bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M4 5H31L18 18H4Z M4 22H18L31 35H4Z"/><path fill="#ff8652" d="M35 11V29L26 20Z"/></svg>
+      <span lang="en">Cliproom</span><span class="name">클립룸</span>
+    </div>
+    <div class="bar-tools">
+      <span class="local" id="local">로컬 분석</span>
+      <button id="help"><span data-icon="help"></span>사용법</button>
+    </div>
+  </div>
+</header>
+<main class="bound">
+  <div class="page-heading">
+    <div>
+      <div class="stamp" id="source-info">기사 불러오는 중</div>
+      <h1>기사 분류 검수</h1>
+    </div>
+    <div class="actions">
+      <button id="open"><span data-icon="open"></span>파일 열기</button>
+      <button class="primary" id="export" disabled><span data-icon="save"></span>결과 저장</button>
+    </div>
+  </div>
+  <p class="notice" role="alert" id="error" hidden></p>
+  <div id="workbench" hidden>
+    <section id="choose" aria-label="비교할 분류 방식">
+      <label><span class="tag a">A</span><span class="sr">평가 기준</span><select id="method-a"></select></label>
+      <button id="swap" aria-label="두 방식 바꾸기" title="평가와 비교 기준 맞바꾸기"><span data-icon="swap"></span></button>
+      <label><span class="tag b">B</span><span class="sr">비교 기준</span><select id="method-b"></select></label>
+      <button class="text-button" id="load-ref"><span data-icon="plus"></span>다른 실행 비교</button>
+    </section>
+    <div id="overview">
+      <section class="panel metrics" aria-labelledby="metrics-title">
+        <div class="panel-title">
+          <h2 id="metrics-title">분류 성능</h2>
+          <button class="subtle" id="explain">계산 기준<span data-icon="help"></span></button>
+        </div>
+        <div id="metrics"></div>
+      </section>
+      <section class="panel distribution" aria-labelledby="matrix-title">
+        <div class="panel-title">
+          <h2 id="matrix-title"><span class="tag a">A</span> 판정 분포</h2>
+          <span id="scored"></span>
+        </div>
+        <div id="matrix"></div>
+      </section>
+    </div>
+    <section class="panel queue" id="queue" aria-labelledby="queue-title">
+      <div class="queue-head">
+        <div>
+          <h2 id="queue-title" tabindex="-1">기사 목록 <span id="counter"></span></h2>
+          <div class="progress-label"><span id="review-count"></span><progress id="progress" aria-label="검수 진행률" max="1" value="0"></progress></div>
+        </div>
+        <label class="search"><span data-icon="search"></span><span class="sr">기사 검색</span>
+          <input id="search" type="search" placeholder="기사나 번호 검색" maxlength="120">
+        </label>
+      </div>
+      <div class="filters">
+        <div id="filters" aria-label="빠른 필터" role="group"></div>
+        <label class="more"><span class="sr">전체 필터</span><select id="scope"></select></label>
+      </div>
+      <div id="rows"></div>
+      <nav id="pager" aria-label="기사 목록 페이지"></nav>
+    </section>
+    <p id="privacy" class="fineprint"></p>
+  </div>
+  <div id="announce" class="sr" aria-live="polite"></div>
+</main>
+<section id="print-result" aria-label="인쇄용 분류 요약"></section>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-title">
+    <h2 id="dialog-title" tabindex="-1"></h2>
+    <button id="close" aria-label="닫기"><span data-icon="x"></span></button>
+  </div>
+  <div id="sheet"></div>
+  <p id="dialog-error" class="notice" role="alert" hidden></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>오프라인 검수 화면을 쓰려면 브라우저의 JavaScript를 허용하세요.</noscript>
+<script type="application/json" id="initial">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

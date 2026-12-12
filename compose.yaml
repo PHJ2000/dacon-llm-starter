@@ -1,0 +1,16 @@
+services:
+  cliproom:
+    build: .
+    image: "${CLIPROOM_IMAGE:-cliproom:1.0.0}"
+    ports:
+      - "127.0.0.1:${CLIPROOM_PORT:-8053}:8053"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 48
+    mem_limit: 640m
+    cpus: 2
+    tmpfs:
+      - /tmp:size=32m,rw,noexec,nosuid,nodev,mode=1777
+    init: true
